@@ -1,5 +1,13 @@
 [
  {
+  "date": "30/11/2026",
+  "composite": "456,03",
+  "variation": "0,59 %",
+  "pages": 33,
+  "fichier": "publications/boc/BOC_20261130.pdf",
+  "ko": 1947
+ },
+ {
   "date": "27/11/2026",
   "composite": "453,34",
   "variation": "-0,05 %",
@@ -166,21 +174,5 @@
   "pages": 67,
   "fichier": "publications/boc/BOC_20261030.pdf",
   "ko": 13954
- },
- {
-  "date": "29/10/2026",
-  "composite": "528,25",
-  "variation": "-0,02 %",
-  "pages": 74,
-  "fichier": "publications/boc/BOC_20261029.pdf",
-  "ko": 13901
- },
- {
-  "date": "28/10/2026",
-  "composite": "528,34",
-  "variation": "-0,70 %",
-  "pages": 46,
-  "fichier": "publications/boc/BOC_20261028.pdf",
-  "ko": 5970
  }
 ]

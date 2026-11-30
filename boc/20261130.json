@@ -1,0 +1,34 @@
+{
+ "date": "30/11/2026",
+ "source": "BOC n° 228",
+ "communiques": [
+  {
+   "emetteur": "UNILEVER CI",
+   "numero": "20261130",
+   "nature": "Déclaration de franchissement de",
+   "objet": "Communiqué - Déclaration de franchissement de seuil UNILEVER CI - UNILEVER seuil(s) OVERSEAS HOLDINGS LIMITED",
+   "rapport": false
+  },
+  {
+   "emetteur": "UNILEVER CI",
+   "numero": "20261130-1",
+   "nature": "Déclaration de franchissement de",
+   "objet": "Communiqué - Déclaration de franchissement de seuil UNILEVER CI - SDTM seuil(s)",
+   "rapport": false
+  },
+  {
+   "emetteur": "UNILEVER CI",
+   "numero": "20261130-2",
+   "nature": "Déclaration de franchissement de",
+   "objet": "Communiqué - Déclaration de franchissement de seuil UNILEVER CI - AMBITION seuil(s) INTERNATIONAL LIMITED",
+   "rapport": false
+  },
+  {
+   "emetteur": "UNILEVER CI",
+   "numero": "20261130-3",
+   "nature": "Déclaration de franchissement de",
+   "objet": "Communiqué - Déclaration de franchissement de seuil UNILEVER CI - ASPIRATION seuil(s) HOLDING LIMITED",
+   "rapport": false
+  }
+ ]
+}
