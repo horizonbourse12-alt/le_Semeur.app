@@ -1,0 +1,42 @@
+name: Historique des cours (anciens BOC)
+# À lancer à la main (Actions > Historique des cours > Run workflow). Lit les anciens BOC de la BRVM année par année et range
+# les cours de clôture dans data/histo/AAAA.json (pour les boutons 5 ans / 10 ans). Reprend où il s'est arrêté si on le relance.
+on:
+  workflow_dispatch:
+    inputs:
+      annees:
+        description: "Années à lire, séparées par des espaces (de la plus récente à la plus ancienne)"
+        default: "2025 2024 2023 2022 2021"
+      sonde:
+        description: "Test rapide : vérifier seulement que les anciens BOC existent (rien n'est enregistré)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: historique
+  cancel-in-progress: false
+jobs:
+  histo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils PDF
+        run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: Lecture des anciens BOC
+        run: |
+          git config user.name "hbi-bot"
+          git config user.email "hbi-bot@users.noreply.github.com"
+          debut=$(date +%s)
+          for an in ${{ github.event.inputs.annees }}; do
+            reste=$(( 330 - (($(date +%s) - debut) / 60) ))
+            [ "$reste" -le 5 ] && { echo "Temps épuisé : relancer pour les années restantes"; break; }
+            if [ "${{ github.event.inputs.sonde }}" = "true" ]; then
+              python3 scripts/fetch_boc_historique.py --annee "$an" --sonde
+            else
+              python3 scripts/fetch_boc_historique.py --annee "$an" --minutes "$reste"
+              git add data/histo
+              git diff --cached --quiet || (git commit -q -m "Historique des cours $an (anciens BOC)" && git pull --rebase -q && git push -q) || echo "Enregistrement échoué"
+            fi
+          done
