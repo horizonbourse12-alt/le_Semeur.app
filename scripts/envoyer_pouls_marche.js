@@ -101,7 +101,9 @@ function construire(coursJson, fond, jourIso) {
   const mouv = lignes.filter((r) => r.dernier && r.veille).map((r) => ({ sym: r.s, nom: nomDe[r.s] || r.s, cours: r.dernier, var: r.dernier / r.veille - 1, volume: r.volume || 0 }));
   const nbH = mouv.filter((r) => r.var > 0).length, nbB = mouv.filter((r) => r.var < 0).length;
   const nbS = mouv.filter((r) => r.var === 0 && r.volume > 0).length;
-  const bilan = { n: lignes.length, hausses: nbH, baisses: nbB, stables: nbS, sans: Math.max(0, lignes.length - nbH - nbB - nbS) };
+  const SUSPENDUS = ["SICC", "SEMC"]; // cotations suspendues par la BRVM (à tenir à jour)
+  const nbSusp = lignes.filter((r) => SUSPENDUS.includes(r.s) && !(r.dernier && r.volume > 0)).length;
+  const bilan = { n: lignes.length, hausses: nbH, baisses: nbB, stables: nbS, susp: nbSusp, sans: Math.max(0, lignes.length - nbH - nbB - nbS - nbSusp) };
   const hausses = mouv.filter((r) => r.var > 0).sort((a, b) => b.var - a.var).slice(0, 5);
   const baisses = mouv.filter((r) => r.var < 0).sort((a, b) => a.var - b.var).slice(0, 5);
   const volumes = lignes.filter((r) => r.volume > 0).map((r) => { const c = r.dernier || r.veille || 0; return { sym: r.s, nom: nomDe[r.s] || r.s, volume: r.volume, valeur: r.volume * c }; })
@@ -152,7 +154,7 @@ function htmlEmail(c) {
 </td></tr>
 <tr><td style="padding:6px 22px 22px">
   ${bloc(1, "Le bilan de la séance du jour", "Mouvements aux cours de clôture")}
-  <p style="margin:0 0 12px;font-size:14px;color:#1F3D2B"><b>${c.bilan.n} titres cotés :</b> <span style="color:${vert};font-weight:700">▲ ${c.bilan.hausses} en hausse</span> · <span style="color:${rouge};font-weight:700">▼ ${c.bilan.baisses} en baisse</span> · = ${c.bilan.stables} stable${c.bilan.stables > 1 ? "s" : ""}${c.bilan.sans ? ` · ○ ${c.bilan.sans} sans transaction` : ""}</p>
+  <p style="margin:0 0 12px;font-size:14px;color:#1F3D2B"><b>${c.bilan.n} titres cotés :</b> <span style="color:${vert};font-weight:700">▲ ${c.bilan.hausses} en hausse</span> · <span style="color:${rouge};font-weight:700">▼ ${c.bilan.baisses} en baisse</span> · = ${c.bilan.stables} stable${c.bilan.stables > 1 ? "s" : ""}${c.bilan.sans ? ` · ○ ${c.bilan.sans} sans transaction` : ""}${c.bilan.susp ? ` · ‖ ${c.bilan.susp} suspendu${c.bilan.susp > 1 ? "s" : ""} par la BRVM` : ""}</p>
   ${table("▲ Les 5 plus fortes hausses", "", [["Société"], ["Clôture", "right"], ["Variation", "right"]], lH)}
   ${table("▼ Les 5 plus fortes baisses", "", [["Société"], ["Clôture", "right"], ["Variation", "right"]], lB)}
   ${table("📊 Les 5 plus gros volumes échangés", "La valeur est estimée : quantité × cours de clôture.", [["Société"], ["Quantité", "right"], ["Valeur", "right"]], lV)}
