@@ -99,6 +99,9 @@ function construire(coursJson, fond, jourIso) {
   const prix = {};
   lignes.forEach((r) => { if (r.dernier) prix[r.s] = r.dernier; else if (r.veille) prix[r.s] = r.veille; });
   const mouv = lignes.filter((r) => r.dernier && r.veille).map((r) => ({ sym: r.s, nom: nomDe[r.s] || r.s, cours: r.dernier, var: r.dernier / r.veille - 1, volume: r.volume || 0 }));
+  const nbH = mouv.filter((r) => r.var > 0).length, nbB = mouv.filter((r) => r.var < 0).length;
+  const nbS = mouv.filter((r) => r.var === 0 && r.volume > 0).length;
+  const bilan = { n: lignes.length, hausses: nbH, baisses: nbB, stables: nbS, sans: Math.max(0, lignes.length - nbH - nbB - nbS) };
   const hausses = mouv.filter((r) => r.var > 0).sort((a, b) => b.var - a.var).slice(0, 5);
   const baisses = mouv.filter((r) => r.var < 0).sort((a, b) => a.var - b.var).slice(0, 5);
   const volumes = lignes.filter((r) => r.volume > 0).map((r) => { const c = r.dernier || r.veille || 0; return { sym: r.s, nom: nomDe[r.s] || r.s, volume: r.volume, valeur: r.volume * c }; })
@@ -111,7 +114,7 @@ function construire(coursJson, fond, jourIso) {
   const [y, m, d] = jourIso.split("-"); const jourFr = `${d}/${m}/${y}`;
   const rapports = lire("publications/index.json", []).filter((e) => e && e.date === jourFr).map((e) => ({ type: "rapport", titre: `${joli(e.societe)} — ${e.titre}` }));
   const boc = fs.existsSync(path.join(RACINE, "publications", "boc", `BOC_${y}${m}${d}.pdf`)) ? [{ type: "boc", titre: `Bulletin Officiel de la Cote du ${jourFr}` }] : [];
-  return { date: jourFr, source: coursJson.source || "", hausses, baisses, volumes, notes, rendements, sousEval, nouveautes: [...boc, ...rapports] };
+  return { date: jourFr, source: coursJson.source || "", bilan, hausses, baisses, volumes, notes, rendements, sousEval, nouveautes: [...boc, ...rapports] };
 }
 
 // ---------- Email HTML ----------
@@ -149,6 +152,7 @@ function htmlEmail(c) {
 </td></tr>
 <tr><td style="padding:6px 22px 22px">
   ${bloc(1, "Le bilan de la séance du jour", "Mouvements aux cours de clôture")}
+  <p style="margin:0 0 12px;font-size:14px;color:#1F3D2B"><b>${c.bilan.n} titres cotés :</b> <span style="color:${vert};font-weight:700">▲ ${c.bilan.hausses} en hausse</span> · <span style="color:${rouge};font-weight:700">▼ ${c.bilan.baisses} en baisse</span> · = ${c.bilan.stables} stable${c.bilan.stables > 1 ? "s" : ""}${c.bilan.sans ? ` · ○ ${c.bilan.sans} sans transaction` : ""}</p>
   ${table("▲ Les 5 plus fortes hausses", "", [["Société"], ["Clôture", "right"], ["Variation", "right"]], lH)}
   ${table("▼ Les 5 plus fortes baisses", "", [["Société"], ["Clôture", "right"], ["Variation", "right"]], lB)}
   ${table("📊 Les 5 plus gros volumes échangés", "La valeur est estimée : quantité × cours de clôture.", [["Société"], ["Quantité", "right"], ["Valeur", "right"]], lV)}
