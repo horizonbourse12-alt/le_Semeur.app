@@ -4,9 +4,12 @@ name: Cours BRVM
 # Plus fiable que 6 lancements programmés par heure, car GitHub retarde ou saute souvent ces lancements.
 on:
   schedule:
-    - cron: "12 9 * * 1-5"    # démarrage normal, 9h12 (heure creuse : GitHub retarde surtout les lancements pile à l'heure et à la demie) (le premier cours coté est à 9h45 ; GitHub limite une exécution à 6 h)
-    - cron: "37 9 * * 1-5"    # 2e filet, 9h37 : GitHub retarde souvent le lancement de 9h30 (si une exécution tourne déjà, celle-ci attend puis s'arrête aussitôt)
-    - cron: "5 11 * * 1-5"    # filet de sécurité : relance si le démarrage de 9h30 a été sauté
+    - cron: "10 9 * * 1-5"    # démarrage normal, 9h10 (pas avant : une exécution est limitée à 355 min, donc elle doit finir avant 15h00 ; heure creuse car GitHub retarde les lancements pile à l'heure)
+    - cron: "22 9 * * 1-5"    # filets de sécurité : GitHub saute ou retarde souvent un lancement (1er décembre : 9h12 et 9h37 sautés). Si une exécution tourne déjà, les suivantes attendent puis s'arrêtent aussitôt
+    - cron: "37 9 * * 1-5"
+    - cron: "52 9 * * 1-5"
+    - cron: "20 10 * * 1-5"
+    - cron: "5 11 * * 1-5"
   workflow_dispatch: {}        # démarrage à la main (bouton Run workflow) : elle s'arrête à la fermeture du marché
 permissions:
   contents: write
