@@ -1,0 +1,20 @@
+{
+ "date": "08/12/2026",
+ "source": "BOC n° 234",
+ "communiques": [
+  {
+   "emetteur": "SONATEL",
+   "numero": "20261208",
+   "nature": "Communiqué de presse",
+   "objet": "Communiqué de Presse - SONATEL SN",
+   "rapport": false
+  },
+  {
+   "emetteur": "SONATEL",
+   "numero": "20261208-1",
+   "nature": "Communiqué de presse",
+   "objet": "Press Release - SONATEL SN",
+   "rapport": false
+  }
+ ]
+}
