@@ -1,5 +1,13 @@
 [
  {
+  "date": "11/12/2026",
+  "composite": "483,06",
+  "variation": "-0,14 %",
+  "pages": 32,
+  "fichier": "publications/boc/BOC_20261211.pdf",
+  "ko": 6239
+ },
+ {
   "date": "10/12/2026",
   "composite": "483,73",
   "variation": "-0,52 %",
@@ -182,13 +190,5 @@
   "pages": 36,
   "fichier": "publications/boc/BOC_20261110.pdf",
   "ko": 5100
- },
- {
-  "date": "09/11/2026",
-  "composite": "521,88",
-  "variation": "0,22 %",
-  "pages": 32,
-  "fichier": "publications/boc/BOC_20261109.pdf",
-  "ko": 3173
  }
 ]
