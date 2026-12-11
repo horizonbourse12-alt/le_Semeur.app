@@ -1,0 +1,28 @@
+name: Diagnostic ancien BOC
+# À lancer à la main : télécharge quelques anciens BOC (2023-2024) et range le PDF + son texte dans data/histo/diag/ pour comprendre pourquoi ils sont « illisibles ».
+on:
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: "Dates AAAAMMJJ séparées par des espaces"
+        default: "20240306 20230306 20231206 20240612"
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils PDF
+        run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: Téléchargement
+        run: |
+          mkdir -p data/histo/diag
+          for d in ${{ github.event.inputs.dates }}; do
+            curl -s -L -A "Mozilla/5.0" -o "data/histo/diag/BOC_$d.pdf" "https://bfin.brvm.org/boc/BOC_JOUR/BOC_$d.pdf" || true
+            if head -c4 "data/histo/diag/BOC_$d.pdf" | grep -q '%PDF'; then pdftotext -layout "data/histo/diag/BOC_$d.pdf" "data/histo/diag/BOC_$d.txt"; else rm -f "data/histo/diag/BOC_$d.pdf"; echo "absent $d"; fi
+          done
+          python3 scripts/fetch_boc_historique.py --annee 2024 --sonde || true
+          git config user.name "hbi-bot"; git config user.email "hbi-bot@users.noreply.github.com"
+          git add data/histo/diag
+          git diff --cached --quiet || (git commit -q -m "Diagnostic anciens BOC" && git pull --rebase -q && git push -q)
