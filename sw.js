@@ -1,5 +1,5 @@
 // Service Worker léger d'Horizon Bourse Invest : interface en cache (chargement rapide) et dernières données consultables hors connexion.
-const V = "hbi-v5";
+const V = "hbi-v6";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
@@ -32,6 +32,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const u = new URL(req.url);
   if (u.origin !== location.origin) return;
+  if (/version\.json$/i.test(u.pathname)) return; // toujours relu sur le réseau (détection des mises à jour)
   if (req.mode === "navigate") return e.respondWith(reseauD(req, 4000, true));
   if (/\.json$/i.test(u.pathname)) return e.respondWith(reseauD(req, 6000, false));
   if (/\.(png|jpe?g|svg|ico|webmanifest)$/i.test(u.pathname)) return e.respondWith(cacheD(req));
