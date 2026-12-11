@@ -49,6 +49,9 @@ def lire_actions(texte):
         if "TOTAL - MARCHE DES ACTIONS" in lig:
             break
         t = [x for x in re.split(r"\s{2,}", lig.strip()) if x]
+        # Anciens BOC (2023-2024) : une colonne « secteur » (AGR, FIN, IND…) précède le symbole -> on l'écarte.
+        if len(t) >= 8 and re.fullmatch(r"[A-Z]{3}", t[0]) and re.fullmatch(r"[A-Z]{3,6}", t[1]) and entier(t[2]) is None and entier(t[3]) is not None:
+            t = t[1:]
         if len(t) < 7 or not re.fullmatch(r"[A-Z]{3,6}", t[0]) or entier(t[2]) is None:
             continue
         # t = [symbole, titre, précédent, ouv., clôt., variation %, volume, valeur, …]
