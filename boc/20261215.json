@@ -1,0 +1,27 @@
+{
+ "date": "15/12/2026",
+ "source": "BOC n° 239",
+ "communiques": [
+  {
+   "emetteur": "SOLIBRA",
+   "numero": "20261215",
+   "nature": "Rapport d'activités du troisième",
+   "objet": "Rapport d'activités - 3e trimestre 2026 - SOLIBRA CI trimestre",
+   "rapport": true
+  },
+  {
+   "emetteur": "NSBC",
+   "numero": "20261215-1",
+   "nature": "Notation Financière",
+   "objet": "Notation Financière - NSIA BANQUE CI",
+   "rapport": false
+  },
+  {
+   "emetteur": "SMB",
+   "numero": "20261215-2",
+   "nature": "Notation Financière",
+   "objet": "Notation Financière - SMB CI",
+   "rapport": false
+  }
+ ]
+}
