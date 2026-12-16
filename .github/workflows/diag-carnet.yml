@@ -1,0 +1,25 @@
+name: Diagnostic carnet d'ordres public
+# À lancer à la main : cherche sur brvm.org (pages publiques) une publication du carnet d'ordres / ordres au marché.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recherche
+        run: |
+          mkdir -p data/diag-carnet
+          for u in "https://www.brvm.org/fr" "https://www.brvm.org/fr/cours-actions/0" "https://www.brvm.org/fr/carnet-ordres" "https://www.brvm.org/fr/carnet-d-ordres" "https://www.brvm.org/fr/marche-actions/carnet-ordres" "https://www.brvm.org/fr/volumes/0" "https://www.brvm.org/fr/cours-actions/0/all"; do
+            n=$(echo "$u" | sed 's#[^a-zA-Z0-9]#_#g')
+            code=$(curl -s -L -A "Mozilla/5.0" -o "data/diag-carnet/$n.html" -w "%{http_code}" "$u" || echo ERR)
+            echo "$code $u $(wc -c < data/diag-carnet/$n.html)" >> data/diag-carnet/index.txt
+            grep -o -i -E 'href="[^"]*(carnet|ordre|offre|demande|profondeur)[^"]*"' "data/diag-carnet/$n.html" | sort -u >> data/diag-carnet/liens.txt || true
+            grep -i -c -E 'carnet|ordres? au march' "data/diag-carnet/$n.html" >> data/diag-carnet/compte.txt || true
+          done
+          sort -u data/diag-carnet/liens.txt -o data/diag-carnet/liens.txt
+          git config user.name "hbi-bot"; git config user.email "hbi-bot@users.noreply.github.com"
+          git add data/diag-carnet
+          git diff --cached --quiet || (git commit -q -m "Diagnostic carnet public" && git pull --rebase -q && git push -q)
