@@ -1,0 +1,27 @@
+{
+ "date": "22/12/2026",
+ "source": "BOC n° 244",
+ "communiques": [
+  {
+   "emetteur": "FAGACE",
+   "numero": "20261222",
+   "nature": "Notation Financière",
+   "objet": "Notation Financière - FAGACE",
+   "rapport": false
+  },
+  {
+   "emetteur": "SAPH CI",
+   "numero": "20261222-2",
+   "nature": "Notation Financière",
+   "objet": "Notation Financière - SAPH CI",
+   "rapport": false
+  },
+  {
+   "emetteur": "TOTALENERGIES",
+   "numero": "20261222-1",
+   "nature": "Notation Financière",
+   "objet": "Notation Financière - TOTALENERGIES MARKETING SN MARKETING SN",
+   "rapport": false
+  }
+ ]
+}
