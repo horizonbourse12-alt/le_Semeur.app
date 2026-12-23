@@ -1,0 +1,27 @@
+{
+ "date": "23/12/2026",
+ "source": "BOC n° 245",
+ "communiques": [
+  {
+   "emetteur": "SUCRIVOIRE",
+   "numero": "20261223",
+   "nature": "Rapport d'activités du troisième",
+   "objet": "Rapport d'activités - 3e trimestre 2026 - SUCRIVOIRE CI trimestre",
+   "rapport": true
+  },
+  {
+   "emetteur": "SUCRIVOIRE",
+   "numero": "20261223-1",
+   "nature": "Rapport d'activités du 1er semestre",
+   "objet": "Attestation des Commissaires Aux Comptes et rapport d'activités - 1er semestre 2026 - SUCRIVOIRE CI",
+   "rapport": true
+  },
+  {
+   "emetteur": "SUCRIVOIRE",
+   "numero": "20261223-2",
+   "nature": "Communiqué",
+   "objet": "Communiqué - SUCRIVOIRE CI",
+   "rapport": false
+  }
+ ]
+}
