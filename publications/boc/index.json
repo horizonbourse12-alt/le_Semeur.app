@@ -158,37 +158,5 @@
   "pages": 24,
   "fichier": "publications/boc/BOC_20261127.pdf",
   "ko": 1273
- },
- {
-  "date": "26/11/2026",
-  "composite": "453,57",
-  "variation": "-2,41 %",
-  "pages": 24,
-  "fichier": "publications/boc/BOC_20261126.pdf",
-  "ko": 1273
- },
- {
-  "date": "25/11/2026",
-  "composite": "464,78",
-  "variation": "-1,54 %",
-  "pages": 35,
-  "fichier": "publications/boc/BOC_20261125.pdf",
-  "ko": 4672
- },
- {
-  "date": "24/11/2026",
-  "composite": "472,04",
-  "variation": "-0,94 %",
-  "pages": 25,
-  "fichier": "publications/boc/BOC_20261124.pdf",
-  "ko": 1580
- },
- {
-  "date": "23/11/2026",
-  "composite": "476,54",
-  "variation": "-3,32 %",
-  "pages": 34,
-  "fichier": "publications/boc/BOC_20261123.pdf",
-  "ko": 3316
  }
 ]
