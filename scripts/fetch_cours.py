@@ -118,6 +118,19 @@ def iso(d):
 
 HIST = "data/historique_cloture.json"
 HIST_IND = "data/historique_indices.json"
+HIST_VOL = "data/historique_volumes.json"
+
+
+def archiver_volumes(old):
+    """Archive les volumes (titres échangés) de la séance : sert au classement « les plus échangés » du récap hebdomadaire."""
+    try:
+        v = {r["s"]: int(r["volume"]) for r in (old.get("rows") or []) if r.get("volume")}
+        if not v: return
+        try: h = json.load(open(HIST_VOL, encoding="utf-8"))
+        except Exception: h = {}
+        h[old["date"]] = v
+        json.dump(dict(sorted(h.items(), key=lambda kv: iso(kv[0]))), open(HIST_VOL, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    except Exception: pass
 
 
 def archiver_cloture(cp):
@@ -150,6 +163,7 @@ def clotures_precedentes(data, old):
         json.dump(cp, open(CP, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         archiver_cloture(cp)
         archiver_indices(old)
+        archiver_volumes(old)
     return cp.get("closes", {}) if iso(cp.get("date")) and iso(cp["date"]) < iso(data["date"]) else {}
 
 
