@@ -1,0 +1,67 @@
+{
+ "date_base": "31/12/2025",
+ "source": "Cours de clôture du 31/12/2025 (historique de l'application) ; indices : bulletins BRVM du 31/12/2025.",
+ "indices": {
+  "BRVM Composite": 345.75,
+  "BRVM 30": 166.24,
+  "BRVM Prestige": 144.25
+ },
+ "titres": {
+  "NTLC": 10650,
+  "PALC": 8100,
+  "TTLC": 2335,
+  "TTLS": 2500,
+  "ECOC": 16000,
+  "NSBC": 11445,
+  "SGBC": 29895,
+  "ONTBF": 2485,
+  "ORAC": 14250,
+  "SNTS": 26120,
+  "SCRC": 1060,
+  "SICC": 3300,
+  "SLBC": 28900,
+  "SOGC": 7900,
+  "SPHC": 7900,
+  "STBC": 19780,
+  "UNLC": 34225,
+  "ABJC": 2900,
+  "BNBC": 1410,
+  "CFAC": 1430,
+  "LNBB": 4295,
+  "NEIC": 1200,
+  "PRSC": 3875,
+  "UNXC": 1400,
+  "SHEC": 1445,
+  "SMBC": 9500,
+  "BICB": 4975,
+  "BICC": 19445,
+  "BOAB": 5850,
+  "BOABF": 3750,
+  "BOAC": 7180,
+  "BOAM": 4000,
+  "BOAN": 2610,
+  "BOAS": 5240,
+  "CBIBF": 10780,
+  "ETIT": 23,
+  "ORGT": 2400,
+  "SAFC": 3305,
+  "SIBC": 5750,
+  "CABC": 2360,
+  "FTSC": 2220,
+  "SDSC": 1515,
+  "SEMC": 700,
+  "SIVC": 1580,
+  "STAC": 1325,
+  "CIEC": 2360,
+  "SDCC": 5800
+ },
+ "ajust": {
+  "SNTS": {
+   "facteur": 10,
+   "note": "Sonatel : action divisée par 10 le 26/10/2026 ; cours du 31/12/2025 ramené à 2 612 F pour comparer."
+  }
+ },
+ "nouvelles": {
+  "BBGC": "Introduite en bourse en 2026 : pas de cours au 31/12/2025."
+ }
+}
